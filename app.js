@@ -72,6 +72,7 @@ cityInput.addEventListener("input", function () {
     const city = cityInput.value.trim();
 
     if (city.length >= 2) {
+      lastSearchedCity = city;
       searchWeather(city);
     }
   }, 500);
@@ -190,6 +191,9 @@ async function getWeatherData(latitude, longitude) {
 
 // remove skeleton and show real data
 function showLoading() {
+
+  errorBanner.classList.add("hidden");
+  
   cityName.textContent = "Loading...";
   currentTemp.textContent = "--°C";
   weatherDesc.textContent = "Loading...";
@@ -325,6 +329,7 @@ function displayRecentSearches() {
 
     chip.addEventListener("click", function () {
       cityInput.value = city;
+      lastSearchedCity = city;
       searchWeather(city);
     });
 
