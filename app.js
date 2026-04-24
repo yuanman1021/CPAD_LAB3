@@ -81,7 +81,12 @@ async function searchWeather(city) {
     loadLocalTime(weatherData.timezone);
   } catch (error) {
     console.log("Error:", error);
+
+    if (error.name === "AbortError") {
+      showErrorMessage("Request timed out. Please try again ⏰");
+    } else {
     showErrorMessage("Network error. Please try again later 🌧️");
+    }
   }
 }
 
