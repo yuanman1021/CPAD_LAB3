@@ -85,6 +85,28 @@ async function searchWeather(city) {
   }
 }
 
+// add 10-second timeout
+async function fetchWithTimeout(url) {
+  const controller = new AbortController();
+
+  const timeoutId = setTimeout(function () {
+    controller.abort();
+  }, 10000);
+
+  try {
+    const response = await fetch(url, {
+      signal: controller.signal
+    });
+
+    clearTimeout(timeoutId);
+    return response;
+
+  } catch (error) {
+    clearTimeout(timeoutId);
+    throw error;
+  }
+}
+
 // get latitude and longitude from city name
 async function getCityCoordinates(city) {
   const geocodingUrl =
