@@ -45,6 +45,12 @@ let lastSearchedCity = "";
 
 const recentSearches = document.getElementById("recentSearches");
 
+const unitToggle = document.getElementById("unitToggle");
+
+let isFahrenheit = false;
+let latestWeatherData = null;
+let latestCityName = "";
+
 // when user clicks search
 searchBtn.addEventListener("click", function () {
   const city = cityInput.value.trim();
@@ -84,6 +90,9 @@ async function searchWeather(city) {
     }
 
     const weatherData = await getWeatherData(location.latitude, location.longitude);
+
+    latestWeatherData = weatherData;
+    latestCityName = location.name;
 
     displayCurrentWeather(location.name, weatherData);
     displayForecast(weatherData.daily);
@@ -219,7 +228,7 @@ function displayCurrentWeather(city, data) {
   };
 
   cityName.textContent = city;
-  currentTemp.textContent = `${data.current_weather.temperature}°C`;
+  currentTemp.textContent = formatTemperature(data.current_weather.temperature);
   weatherDesc.textContent = `${weatherInfo.icon} ${weatherInfo.description}`;
   humidity.textContent = ` Humidity: ${data.hourly.relativehumidity_2m[0]}%`;
   windSpeed.textContent = ` Wind speed: ${data.current_weather.windspeed} km/h`;
@@ -242,7 +251,7 @@ function displayForecast(daily) {
       <div class="forecast-day">${getDayName(daily.time[i])}</div>
       <div class="forecast-icon">${weatherInfo.icon}</div>
       <div class="forecast-temp">
-        ${daily.temperature_2m_max[i]}°C / ${daily.temperature_2m_min[i]}°C
+        ${formatTemperature(daily.temperature_2m_max[i])} / ${formatTemperature(daily.temperature_2m_min[i])}
       </div>
     `;
 
@@ -303,6 +312,7 @@ function saveRecentSearch(city) {
   displayRecentSearches();
 }
 
+// display recent search history function
 function displayRecentSearches() {
   const searches = JSON.parse(localStorage.getItem("recentCities")) || [];
 
@@ -321,5 +331,28 @@ function displayRecentSearches() {
     recentSearches.appendChild(chip);
   });
 }
+
+// temperature conversion functions
+function convertToFahrenheit(celsius) {
+  return (celsius * 9 / 5) + 32;
+}
+
+function formatTemperature(celsius) {
+  if (isFahrenheit) {
+    return `${convertToFahrenheit(celsius).toFixed(1)}°F`;
+  }
+
+  return `${celsius}°C`;
+}
+
+// add toggle event
+unitToggle.addEventListener("change", function () {
+  isFahrenheit = unitToggle.checked;
+
+  if (latestWeatherData) {
+    displayCurrentWeather(latestCityName, latestWeatherData);
+    displayForecast(latestWeatherData.daily);
+  }
+});
 
 displayRecentSearches();

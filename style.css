@@ -213,6 +213,16 @@ h1 {
   transform: translateY(-2px);
 }
 
+/* toggle style */
+.unit-toggle {
+  margin-bottom: 18px;
+  color: #7c6f8e;
+}
+
+.unit-toggle label {
+  cursor: pointer;
+}
+
 /* mobile friendly */
 @media (max-width: 900px) {
   .forecast-row {
