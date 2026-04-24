@@ -35,6 +35,7 @@ const humidity = document.getElementById("humidity");
 const windSpeed = document.getElementById("windSpeed");
 const localTime = document.getElementById("localTime");
 const forecastRow = document.getElementById("forecastRow");
+let debounceTimer;
 
 // when user clicks search
 searchBtn.addEventListener("click", function () {
@@ -46,6 +47,19 @@ searchBtn.addEventListener("click", function () {
   }
 
   searchWeather(city);
+});
+
+// add debounce 500ms
+cityInput.addEventListener("input", function () {
+  clearTimeout(debounceTimer);
+
+  debounceTimer = setTimeout(function () {
+    const city = cityInput.value.trim();
+
+    if (city.length >= 2) {
+      searchWeather(city);
+    }
+  }, 500);
 });
 
 // main search function
