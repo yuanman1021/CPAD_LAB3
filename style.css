@@ -72,3 +72,24 @@ h1 {
   background: #f472b6;
   transform: translateY(-6px) scale(1.02); /* cute floating effect */
 }
+
+/* card style */
+.current-weather-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 20px;
+
+  /* ✨ soft pastel shadow */
+  box-shadow:
+    0 10px 25px rgba(255, 182, 193, 0.25),
+    0 4px 10px rgba(173, 216, 230, 0.25);
+
+  border: 2px solid #fce7f3;
+}
+
+.large-text {
+  font-size: 42px;
+  font-weight: bold;
+  margin: 10px 0;
+  color: #c084fc;
+}
