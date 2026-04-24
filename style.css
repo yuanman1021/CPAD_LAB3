@@ -161,3 +161,10 @@ h1 {
   color: transparent;
   min-height: 20px;
 }
+
+/* mobile friendly */
+@media (max-width: 900px) {
+  .forecast-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
