@@ -27,6 +27,12 @@ async function searchWeather(city) {
   showLoading();
 
   const location = await getCityCoordinates(city);
+
+  if (!location) {
+    showErrorMessage("City not found. Try another city 💔");
+    return;
+  }
+  
   console.log(location);
 }
 
