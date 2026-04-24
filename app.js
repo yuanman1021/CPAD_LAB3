@@ -64,6 +64,7 @@ async function searchWeather(city) {
 
     displayCurrentWeather(location.name, weatherData);
     displayForecast(weatherData.daily);
+    loadLocalTime(weatherData.timezone);
   } catch (error) {
     console.log("Error:", error);
     showErrorMessage("Network error. Please try again later 🌧️");
