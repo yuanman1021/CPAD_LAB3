@@ -35,7 +35,7 @@ async function searchWeather(city) {
 
   const weatherData = await getWeatherData(location.latitude, location.longitude);
 
-  console.log(weatherData);
+  displayCurrentWeather(location.name, weatherData);
 }
 
 // get latitude and longitude from city name
@@ -80,4 +80,45 @@ async function getWeatherData(latitude, longitude) {
   const data = await response.json();
 
   return data;
+}
+
+// remove skeleton and show real data
+function showLoading() {
+  cityName.textContent = "Loading...";
+  currentTemp.textContent = "--°C";
+  weatherDesc.textContent = "Loading...";
+  humidity.textContent = "--%";
+  windSpeed.textContent = "-- km/h";
+  localTime.textContent = "--";
+
+  addSkeletons();
+}
+
+function addSkeletons() {
+  cityName.classList.add("skeleton", "skeleton-text");
+  currentTemp.classList.add("skeleton", "skeleton-text");
+  weatherDesc.classList.add("skeleton", "skeleton-text");
+  humidity.classList.add("skeleton", "skeleton-text");
+  windSpeed.classList.add("skeleton", "skeleton-text");
+  localTime.classList.add("skeleton", "skeleton-text");
+}
+
+function removeSkeletons() {
+  cityName.classList.remove("skeleton", "skeleton-text");
+  currentTemp.classList.remove("skeleton", "skeleton-text");
+  weatherDesc.classList.remove("skeleton", "skeleton-text");
+  humidity.classList.remove("skeleton", "skeleton-text");
+  windSpeed.classList.remove("skeleton", "skeleton-text");
+  localTime.classList.remove("skeleton", "skeleton-text");
+}
+
+function displayCurrentWeather(city, data) {
+  removeSkeletons();
+
+  cityName.textContent = city;
+  currentTemp.textContent = `${data.current_weather.temperature}°C`;
+  weatherDesc.textContent = "Weather condition loading...";
+  humidity.textContent = `${data.hourly.relativehumidity_2m[0]}%`;
+  windSpeed.textContent = `${data.current_weather.windspeed} km/h`;
+  localTime.textContent = "Will be added in Task 3";
 }
