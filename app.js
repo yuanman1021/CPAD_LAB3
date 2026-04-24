@@ -38,5 +38,9 @@ async function getCityCoordinates(city) {
   const response = await fetch(geocodingUrl);
   const data = await response.json();
 
+  if (!data.results || data.results.length === 0) {
+    return null;
+  }
+
   return data.results[0];
 }
