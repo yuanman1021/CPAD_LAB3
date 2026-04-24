@@ -26,16 +26,22 @@ searchBtn.addEventListener("click", function () {
 async function searchWeather(city) {
   showLoading();
 
-  const location = await getCityCoordinates(city);
+  try{
+    const location = await getCityCoordinates(city);
 
-  if (!location) {
-    showErrorMessage("City not found. Try another city 💔");
-    return;
+    if (!location) {
+      showErrorMessage("City not found. Try another city 💔");
+      return;
+    }
+
+    const weatherData = await getWeatherData(location.latitude, location.longitude);
+
+    displayCurrentWeather(location.name, weatherData);
+    displayForecast(weatherData.daily);
+  } catch (error) {
+    console.log("Error:", error);
+    showErrorMessage("Network error. Please try again later 🌧️");
   }
-
-  const weatherData = await getWeatherData(location.latitude, location.longitude);
-
-  displayCurrentWeather(location.name, weatherData);
 }
 
 // get latitude and longitude from city name
@@ -44,6 +50,11 @@ async function getCityCoordinates(city) {
     `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`;
 
   const response = await fetch(geocodingUrl);
+
+  if (!response.ok) {
+    throw new Error("Geocoding API error: " + response.status);
+  }
+
   const data = await response.json();
 
   if (!data.results || data.results.length === 0) {
@@ -77,8 +88,12 @@ async function getWeatherData(latitude, longitude) {
     `&timezone=auto`;
 
   const response = await fetch(weatherUrl);
-  const data = await response.json();
 
+  if (!response.ok) {
+    throw new Error("Weather API error: " + response.status);
+  }
+
+  const data = await response.json();
   return data;
 }
 
