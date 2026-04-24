@@ -112,7 +112,7 @@ async function getCityCoordinates(city) {
   const geocodingUrl =
     `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`;
 
-  const response = await fetch(geocodingUrl);
+  const response = await fetchWithTimeout(geocodingUrl);
 
   if (!response.ok) {
     throw new Error("Geocoding API error: " + response.status);
@@ -150,7 +150,7 @@ async function getWeatherData(latitude, longitude) {
     `&daily=temperature_2m_max,temperature_2m_min,weathercode` +
     `&timezone=auto`;
 
-  const response = await fetch(weatherUrl);
+  const response = await fetchWithTimeout(weatherUrl);
 
   if (!response.ok) {
     throw new Error("Weather API error: " + response.status);
