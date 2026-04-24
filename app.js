@@ -32,7 +32,7 @@ async function searchWeather(city) {
     showErrorMessage("City not found. Try another city 💔");
     return;
   }
-  
+
   console.log(location);
 }
 
@@ -49,4 +49,18 @@ async function getCityCoordinates(city) {
   }
 
   return data.results[0];
+}
+
+// show error message function
+function showErrorMessage(message) {
+  removeSkeletons();
+
+  cityName.textContent = message;
+  currentTemp.textContent = "--";
+  weatherDesc.textContent = "--";
+  humidity.textContent = "--";
+  windSpeed.textContent = "--";
+  localTime.textContent = "--";
+
+  forecastRow.innerHTML = "";
 }
