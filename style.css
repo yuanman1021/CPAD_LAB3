@@ -1,0 +1,37 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Nunito", sans-serif;
+  font-weight: 400; /* normal text */
+  background: #fdf6ff; /* soft pastel background */
+  color: #5a4a6b;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+h1, h2, h3 {
+  font-weight: 700; /* bold titles */
+}
+
+p, div, span, input, button {
+  font-family: "Nunito", sans-serif;
+  font-weight: 400;
+}
+
+h1 {
+  text-align: center;
+  color: #c084fc; /* pastel purple */
+  margin-bottom: 24px;
+  font-size: 2.2rem;
+}
+
+.large-text {
+  font-weight: 700;
+}
