@@ -43,6 +43,8 @@ const retryBtn = document.getElementById("retryBtn");
 
 let lastSearchedCity = "";
 
+const recentSearches = document.getElementById("recentSearches");
+
 // when user clicks search
 searchBtn.addEventListener("click", function () {
   const city = cityInput.value.trim();
@@ -86,6 +88,7 @@ async function searchWeather(city) {
     displayCurrentWeather(location.name, weatherData);
     displayForecast(weatherData.daily);
     loadLocalTime(weatherData.timezone);
+    saveRecentSearch(location.name);
     errorBanner.classList.add("hidden");
   } catch (error) {
     console.log("Error:", error);
@@ -284,3 +287,39 @@ retryBtn.addEventListener("click", function () {
     errorBanner.classList.add("hidden");
   }
 });
+
+// save and display recent search
+function saveRecentSearch(city) {
+  let searches = JSON.parse(localStorage.getItem("recentCities")) || [];
+
+  searches = searches.filter(item => item.toLowerCase() !== city.toLowerCase());
+
+  searches.unshift(city);
+
+  searches = searches.slice(0, 5);
+
+  localStorage.setItem("recentCities", JSON.stringify(searches));
+
+  displayRecentSearches();
+}
+
+function displayRecentSearches() {
+  const searches = JSON.parse(localStorage.getItem("recentCities")) || [];
+
+  recentSearches.innerHTML = "";
+
+  searches.forEach(function (city) {
+    const chip = document.createElement("span");
+    chip.className = "search-chip";
+    chip.textContent = city;
+
+    chip.addEventListener("click", function () {
+      cityInput.value = city;
+      searchWeather(city);
+    });
+
+    recentSearches.appendChild(chip);
+  });
+}
+
+displayRecentSearches();

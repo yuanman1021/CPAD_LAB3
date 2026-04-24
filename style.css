@@ -189,6 +189,30 @@ h1 {
   display: none;
 }
 
+/* recent search style */
+.recent-searches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.search-chip {
+  background: #fce7f3;
+  color: #7c3aed;
+  border: 2px solid #e9d5ff;
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 14px;
+  box-shadow: 0 3px 8px rgba(192, 132, 252, 0.18);
+}
+
+.search-chip:hover {
+  background: #e0f2fe;
+  transform: translateY(-2px);
+}
+
 /* mobile friendly */
 @media (max-width: 900px) {
   .forecast-row {
