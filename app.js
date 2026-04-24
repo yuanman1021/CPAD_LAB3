@@ -40,8 +40,8 @@ const forecastRow = document.getElementById("forecastRow");
 searchBtn.addEventListener("click", function () {
   const city = cityInput.value.trim();
 
-  if (city === "") {
-    cityName.textContent = "Please enter a city name ";
+  if (city.length < 2) {
+    showErrorMessage("Please enter at least 2 characters ");
     return;
   }
 
