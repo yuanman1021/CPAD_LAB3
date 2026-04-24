@@ -165,9 +165,9 @@ function displayCurrentWeather(city, data) {
   cityName.textContent = city;
   currentTemp.textContent = `${data.current_weather.temperature}°C`;
   weatherDesc.textContent = `${weatherInfo.icon} ${weatherInfo.description}`;
-  humidity.textContent = `${data.hourly.relativehumidity_2m[0]}%`;
-  windSpeed.textContent = `${data.current_weather.windspeed} km/h`;
-  localTime.textContent = "Will be added in Task 3";
+  humidity.textContent = ` Humidity: ${data.hourly.relativehumidity_2m[0]}%`;
+  windSpeed.textContent = ` Wind speed: ${data.current_weather.windspeed} km/h`;
+  localTime.textContent = "Time: Will be added in Task 3";
 }
 
 function displayForecast(daily) {
