@@ -33,7 +33,9 @@ async function searchWeather(city) {
     return;
   }
 
-  console.log(location);
+  const weatherData = await getWeatherData(location.latitude, location.longitude);
+
+  console.log(weatherData);
 }
 
 // get latitude and longitude from city name
