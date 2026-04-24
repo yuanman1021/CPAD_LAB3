@@ -162,6 +162,33 @@ h1 {
   min-height: 20px;
 }
 
+/* retry button style */
+.error-banner {
+  background: #ffe4e6;
+  border: 2px solid #fda4af;
+  padding: 12px;
+  border-radius: 14px;
+  margin-bottom: 15px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  color: #9f1239;
+}
+
+.error-banner button {
+  background: #fda4af;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none;
+}
+
 /* mobile friendly */
 @media (max-width: 900px) {
   .forecast-row {

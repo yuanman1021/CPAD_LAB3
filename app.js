@@ -37,15 +37,22 @@ const localTime = document.getElementById("localTime");
 const forecastRow = document.getElementById("forecastRow");
 let debounceTimer;
 
+const errorBanner = document.getElementById("errorBanner");
+const errorText = document.getElementById("errorText");
+const retryBtn = document.getElementById("retryBtn");
+
+let lastSearchedCity = "";
+
 // when user clicks search
 searchBtn.addEventListener("click", function () {
   const city = cityInput.value.trim();
 
   if (city.length < 2) {
-    showErrorMessage("Please enter at least 2 characters ");
+    showErrorBanner("Please enter at least 2 characters ");
     return;
   }
 
+  lastSearchedCity = city;
   searchWeather(city);
 });
 
@@ -70,7 +77,7 @@ async function searchWeather(city) {
     const location = await getCityCoordinates(city);
 
     if (!location) {
-      showErrorMessage("City not found. Try another city 💔");
+      showErrorBanner("City not found. Try another city 💔");
       return;
     }
 
@@ -79,13 +86,14 @@ async function searchWeather(city) {
     displayCurrentWeather(location.name, weatherData);
     displayForecast(weatherData.daily);
     loadLocalTime(weatherData.timezone);
+    errorBanner.classList.add("hidden");
   } catch (error) {
     console.log("Error:", error);
 
     if (error.name === "AbortError") {
-      showErrorMessage("Request timed out. Please try again ⏰");
+      showErrorBanner("Request timed out. Please try again ⏰");
     } else {
-    showErrorMessage("Network error. Please try again later 🌧️");
+    showErrorBanner("Network error. Please try again later 🌧️");
     }
   }
 }
@@ -133,8 +141,11 @@ async function getCityCoordinates(city) {
 }
 
 // show error message function
-function showErrorMessage(message) {
+function showErrorBanner(message) {
   removeSkeletons();
+
+  errorText.textContent = message;
+  errorBanner.classList.remove("hidden");
 
   cityName.textContent = message;
   currentTemp.textContent = "--";
@@ -265,3 +276,11 @@ function loadLocalTime(timezone) {
       console.log("WorldTimeAPI request completed at:", new Date().toISOString());
     });
 }
+
+// retry button logic
+retryBtn.addEventListener("click", function () {
+  if (lastSearchedCity) {
+    searchWeather(lastSearchedCity);
+    errorBanner.classList.add("hidden");
+  }
+});
