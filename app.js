@@ -1,3 +1,29 @@
+const weatherCodeMap = {
+  0: { description: "Clear sky", icon: "☀️" },
+  1: { description: "Mainly clear", icon: "🌤️" },
+  2: { description: "Partly cloudy", icon: "⛅" },
+  3: { description: "Overcast", icon: "☁️" },
+
+  45: { description: "Fog", icon: "🌫️" },
+  48: { description: "Rime fog", icon: "🌫️" },
+
+  51: { description: "Light drizzle", icon: "🌦️" },
+  53: { description: "Moderate drizzle", icon: "🌦️" },
+  55: { description: "Dense drizzle", icon: "🌧️" },
+
+  61: { description: "Slight rain", icon: "🌧️" },
+  63: { description: "Moderate rain", icon: "🌧️" },
+  65: { description: "Heavy rain", icon: "⛈️" },
+
+  80: { description: "Rain showers", icon: "🌦️" },
+  81: { description: "Moderate showers", icon: "🌧️" },
+  82: { description: "Heavy showers", icon: "⛈️" },
+
+  95: { description: "Thunderstorm", icon: "⛈️" },
+  96: { description: "Thunderstorm with hail", icon: "⛈️" },
+  99: { description: "Heavy thunderstorm", icon: "⛈️" }
+};
+
 // get elements from HTML
 const cityInput = document.getElementById("cityInput");
 const searchBtn = document.getElementById("searchBtn");
@@ -130,10 +156,48 @@ function removeSkeletons() {
 function displayCurrentWeather(city, data) {
   removeSkeletons();
 
+  const current = data.current_weather;
+  const weatherInfo = weatherCodeMap[current.weathercode] || {
+    description: "Unknown weather",
+    icon: "❔"
+  };
+
   cityName.textContent = city;
   currentTemp.textContent = `${data.current_weather.temperature}°C`;
-  weatherDesc.textContent = "Weather condition loading...";
+  weatherDesc.textContent = `${weatherInfo.icon} ${weatherInfo.description}`;
   humidity.textContent = `${data.hourly.relativehumidity_2m[0]}%`;
   windSpeed.textContent = `${data.current_weather.windspeed} km/h`;
   localTime.textContent = "Will be added in Task 3";
+}
+
+function displayForecast(daily) {
+  forecastRow.innerHTML = "";
+
+  for (let i = 0; i < 7; i++) {
+    const weatherInfo = weatherCodeMap[daily.weathercode[i]] || {
+      description: "Unknown",
+      icon: "❔"
+    };
+
+    const card = document.createElement("div");
+    card.className = "forecast-card";
+
+    card.innerHTML = `
+      <div class="forecast-day">${getDayName(daily.time[i])}</div>
+      <div class="forecast-icon">${weatherInfo.icon}</div>
+      <div class="forecast-temp">
+        ${daily.temperature_2m_max[i]}°C / ${daily.temperature_2m_min[i]}°C
+      </div>
+    `;
+
+    forecastRow.appendChild(card);
+  }
+}
+
+function getDayName(dateString) {
+  const date = new Date(dateString);
+
+  return date.toLocaleDateString("en-US", {
+    weekday: "short"
+  });
 }
