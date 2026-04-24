@@ -168,7 +168,7 @@ function displayCurrentWeather(city, data) {
   weatherDesc.textContent = `${weatherInfo.icon} ${weatherInfo.description}`;
   humidity.textContent = ` Humidity: ${data.hourly.relativehumidity_2m[0]}%`;
   windSpeed.textContent = ` Wind speed: ${data.current_weather.windspeed} km/h`;
-  localTime.textContent = "Time: Will be added in Task 3";
+  localTime.textContent = "Time: Loading...";
 }
 
 function displayForecast(daily) {
@@ -201,4 +201,26 @@ function getDayName(dateString) {
   return date.toLocaleDateString("en-US", {
     weekday: "short"
   });
+}
+
+function loadLocalTime(timezone) {
+  // If timezone is missing, use browser local time
+  if (!timezone) {
+    localTime.textContent = "Time: " + new Date().toLocaleString();
+    return;
+  }
+
+  const timeUrl = `https://worldtimeapi.org/api/timezone/${timezone}`;
+
+  $.getJSON(timeUrl)
+    .done(function (data) {
+      const time = new Date(data.datetime).toLocaleString();
+      localTime.textContent = "Time: " + time;
+    })
+    .fail(function () {
+      localTime.textContent = "Time: " + new Date().toLocaleString();
+    })
+    .always(function () {
+      console.log("WorldTimeAPI request completed at:", new Date().toISOString());
+    });
 }
