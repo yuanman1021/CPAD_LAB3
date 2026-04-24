@@ -1,0 +1,42 @@
+// get elements from HTML
+const cityInput = document.getElementById("cityInput");
+const searchBtn = document.getElementById("searchBtn");
+
+const cityName = document.getElementById("cityName");
+const currentTemp = document.getElementById("currentTemp");
+const weatherDesc = document.getElementById("weatherDesc");
+const humidity = document.getElementById("humidity");
+const windSpeed = document.getElementById("windSpeed");
+const localTime = document.getElementById("localTime");
+const forecastRow = document.getElementById("forecastRow");
+
+// when user clicks search
+searchBtn.addEventListener("click", function () {
+  const city = cityInput.value.trim();
+
+  if (city === "") {
+    cityName.textContent = "Please enter a city name ";
+    return;
+  }
+
+  searchWeather(city);
+});
+
+// main search function
+async function searchWeather(city) {
+  showLoading();
+
+  const location = await getCityCoordinates(city);
+  console.log(location);
+}
+
+// get latitude and longitude from city name
+async function getCityCoordinates(city) {
+  const geocodingUrl =
+    `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`;
+
+  const response = await fetch(geocodingUrl);
+  const data = await response.json();
+
+  return data.results[0];
+}
