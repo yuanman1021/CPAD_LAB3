@@ -93,3 +93,45 @@ h1 {
   margin: 10px 0;
   color: #c084fc;
 }
+
+/* forecast style */
+.forecast-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+}
+
+.forecast-card {
+  background: #ffffff;
+  border-radius: 35px;
+  padding: 18px;
+  text-align: center;
+
+  box-shadow:
+    0 6px 16px rgba(192, 132, 252, 0.25),
+    0 2px 8px rgba(96, 165, 250, 0.25);
+
+  border: 2px solid #e0f2fe;
+
+  transition: transform 0.2s ease;
+}
+
+.forecast-card:hover {
+  transform: translateY(-6px) scale(1.02); /* cute floating effect */
+}
+
+.forecast-day {
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: #60a5fa;
+}
+
+.forecast-icon {
+  font-size: 26px;
+  margin-bottom: 6px;
+}
+
+.forecast-temp {
+  font-size: 14px;
+  color: #6b7280;
+}
